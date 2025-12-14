@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{{ subject|default:"Sourire d'Orphelins" }}</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <style type="text/css">
+        /* Reset styles */
+        body,
+        table,
+        td,
+        p,
+        a,
+        li,
+        blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table,
+        td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            background-color: #F3F7F9;
+        }
+
+        /* Main styles */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        /* Hero section */
+        .hero {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px 40px;
+            background-color: #ffffff;
+        }
+
+        .content h1 {
+            color: #003973;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .content h2 {
+            color: #003973;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+        }
+
+        .content p {
+            color: #334553;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .cta-button a {
+            background-color: #FFD700;
+            color: #003973 !important;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .cta-button a:hover {
+            background-color: #E6C200;
+        }
+
+        /* Yellow banner */
+        .yellow-banner {
+            background-color: #FFD700;
+            padding: 25px 40px;
+            text-align: center;
+        }
+
+        .yellow-banner p {
+            color: #003973;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yellow-banner h3 {
+            color: #003973;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* Social icons */
+        .social-icons {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #F3F7F9;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .footer-social {
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .footer-social img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+        }
+
+        .footer p {
+            color: #6A95AB;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0 0 10px 0;
+        }
+
+        .footer a {
+            color: #00B5DB;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+
+            .content {
+                padding: 20px !important;
+            }
+
+            .yellow-banner {
+                padding: 20px !important;
+            }
+
+            .footer {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #F3F7F9;">
+    <!-- Preview text -->
+    <div style="display: none; max-height: 0; overflow: hidden;">
+        {{ preview_text|default:subject|default:"Message de Sourire d'Orphelins" }}
+    </div>
+
+    <!-- Email wrapper -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+        style="background-color: #F3F7F9;">
+        <tr>
+            <td align="center" style="padding: 20px 10px;">
+
+                <!-- Email container -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600"
+                    class="email-container"
+                    style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                    <!-- Header with logo -->
+                    <tr>
+                        <td class="header" style="background-color: #ffffff; padding: 20px; text-align: center;">
+                            <a href="{{ site_url }}" target="_blank">
+                                <img src="{{ site_url }}/static/SO_logo_large.png" alt="{{ association_name }}"
+                                    width="180" style="max-width: 180px; height: auto;">
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- Hero image -->
+                    <tr>
+                        <td class="hero" style="text-align: center;">
+                            <img src="{{ site_url }}/static/header_mail.jpeg" alt="" width="600"
+                                style="width: 100%; height: auto; display: block;">
+                        </td>
+                    </tr>
+
+                    <!-- Main content -->
+                    <tr>
+                        <td class="content" style="padding: 30px 40px; background-color: #ffffff;">
+                            {% if title %}
+                            <h1
+                                style="color: #003973; font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: bold; margin: 0 0 20px 0; text-align: center;">
+                                {{ title }}
+                            </h1>
+                            {% endif %}
+
+                            {% if greeting %}
+                            <p
+                                style="color: #334553; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 15px 0;">
+                                {{ greeting }}
+                            </p>
+                            {% elif user_name %}
+                            <p
+                                style="color: #334553; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 15px 0;">
+                                Bonjour {{ user_name }},
+                            </p>
+                            {% endif %}
+
+                            {% if message %}
+                            <p
+                                style="color: #334553; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; margin: 0 0 15px 0;">
+                                {{ message|safe }}
+                            </p>
+                            {% endif %}
+
+                            {% if content %}
+                            {{ content|safe }}
+                            {% endif %}
+
+                            {% if cta_text and cta_url %}
+                            <!-- CTA Button -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                <tr>
+                                    <td style="text-align: center; padding: 25px 0;">
+                                        <a href="{{ cta_url }}" target="_blank"
+                                            style="background-color: #FFD700; color: #003973; font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: bold; text-decoration: none; padding: 15px 40px; border-radius: 5px; display: inline-block;">
+                                            {{ cta_text }}
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                            {% endif %}
+
+                            {% if signature %}
+                            <p
+                                style="color: #334553; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; margin: 20px 0 0 0;">
+                                {{ signature|safe }}
+                            </p>
+                            {% else %}
+                            <p
+                                style="color: #334553; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; margin: 20px 0 0 0;">
+                                Cordialement,<br>
+                                <strong>L'équipe {{ association_name }}</strong>
+                            </p>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% if banner_text %}
+                    <!-- Yellow banner -->
+                    <tr>
+                        <td class="yellow-banner"
+                            style="background-color: #FFD700; padding: 25px 40px; text-align: center;">
+                            {% if banner_subtitle %}
+                            <p
+                                style="color: #003973; font-family: Arial, Helvetica, sans-serif; font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 1px;">
+                                {{ banner_subtitle }}
+                            </p>
+                            {% endif %}
+                            <h3
+                                style="color: #003973; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; margin: 0;">
+                                {{ banner_text }}
+                            </h3>
+                        </td>
+                    </tr>
+                    {% endif %}
+
+                    <!-- Footer -->
+                    <tr>
+                        <td class="footer" style="background-color: #F3F7F9; padding: 30px 40px; text-align: center;">
+                            <!-- Social icons -->
+                            <div class="footer-social" style="margin-bottom: 20px;">
+                                <a href="https://www.facebook.com/souriredorphelins" target="_blank"
+                                    style="display: inline-block; margin: 0 8px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"
+                                        width="28" height="28" style="border-radius: 50%;">
+                                </a>
+                                <a href="https://www.youtube.com/@souriredorphelins" target="_blank"
+                                    style="display: inline-block; margin: 0 8px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/733/733646.png" alt="YouTube"
+                                        width="28" height="28" style="border-radius: 50%;">
+                                </a>
+                                <a href="https://wa.me/33600000000" target="_blank"
+                                    style="display: inline-block; margin: 0 8px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"
+                                        width="28" height="28" style="border-radius: 50%;">
+                                </a>
+                                <a href="https://www.instagram.com/souriredorphelins" target="_blank"
+                                    style="display: inline-block; margin: 0 8px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"
+                                        width="28" height="28" style="border-radius: 50%;">
+                                </a>
+                            </div>
+
+                            <p
+                                style="color: #6A95AB; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.5; margin: 0 0 10px 0;">
+                                Copyright © {{ current_year }} - <a href="{{ site_url }}"
+                                    style="color: #00B5DB; text-decoration: underline;">{{ association_name }}</a> -
+                                Tous droits réservés.
+                            </p>
+
+                            <p
+                                style="color: #6A95AB; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5; margin: 15px 0 0 0;">
+                                Vous souhaitez modifier la façon dont vous recevez nos mails ?<br>
+                                Vous pouvez <a href="{{ site_url }}/preferences"
+                                    style="color: #00B5DB; text-decoration: underline;">modifier vos préférences</a> ou
+                                <a href="{{ site_url }}/unsubscribe"
+                                    style="color: #00B5DB; text-decoration: underline;">vous désabonner</a>.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+                <!-- End email container -->
+
+            </td>
+        </tr>
+    </table>
+    <!-- End email wrapper -->
+
+    <!-- Tracking pixel -->
+    {% if tracking_pixel_url %}
+    <img src="{{ tracking_pixel_url }}" alt="" width="1" height="1"
+        style="display: none; width: 1px; height: 1px; border: 0;">
+    {% endif %}
+</body>
+
+</html>

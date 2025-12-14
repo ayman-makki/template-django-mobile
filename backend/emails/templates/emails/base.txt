@@ -1,0 +1,54 @@
+{{ association_name }}
+================================================================================
+
+{% if title %}
+{{ title }}
+--------------------------------------------------------------------------------
+{% endif %}
+
+{% if greeting %}
+{{ greeting }}
+{% elif user_name %}
+Bonjour {{ user_name }},
+{% endif %}
+
+{% if message %}
+{{ message }}
+{% endif %}
+
+{% if content %}
+{{ content }}
+{% endif %}
+
+{% if cta_text and cta_url %}
+{{ cta_text }}: {{ cta_url }}
+{% endif %}
+
+{% if signature %}
+{{ signature }}
+{% else %}
+Cordialement,
+L'équipe {{ association_name }}
+{% endif %}
+
+================================================================================
+
+{% if banner_text %}
+{{ banner_subtitle|default:"" }}
+{{ banner_text }}
+
+--------------------------------------------------------------------------------
+{% endif %}
+
+Suivez-nous sur les réseaux sociaux :
+- Facebook: https://www.facebook.com/souriredorphelins
+- YouTube: https://www.youtube.com/@souriredorphelins
+- Instagram: https://www.instagram.com/souriredorphelins
+
+--------------------------------------------------------------------------------
+
+Copyright © {{ current_year }} - {{ association_name }} - Tous droits réservés.
+
+Vous souhaitez modifier la façon dont vous recevez nos mails ?
+Vous pouvez modifier vos préférences: {{ site_url }}/preferences
+Ou vous désabonner: {{ site_url }}/unsubscribe

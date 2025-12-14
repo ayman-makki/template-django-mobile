@@ -1,0 +1,43 @@
+.DS_Store
+*.pyc
+node_modules
+.idea
+requirements.txt
+data
+coverage
+.next/
+out
+build
+*.pem
+.ruff_cache
+
+# Environment files (keep templates, ignore actual env files)
+.env.backend
+.env.staging
+.env.production
+.env*.local
+
+# Firebase credentials (NEVER commit these!)
+*firebase*.json
+firebase-credentials.json
+*-firebase-adminsdk-*.json
+
+# Django
+*.log
+staticfiles/
+media/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
